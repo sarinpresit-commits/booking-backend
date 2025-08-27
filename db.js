@@ -1,19 +1,19 @@
-const mysql = require('mysql');
+const mysql = require('mysql2');
 
-const connection = mysql.createConnection({
-  host: process.env.MYSQLHOST,
-  user: process.env.MYSQLUSER,
-  password: process.env.MYSQLPASSWORD,
-  database: process.env.MYSQLDATABASE,
-  port: process.env.MYSQLPORT || 3306
+const db = mysql.createConnection({
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASS || 'phpmyadmin',
+  database: process.env.DB_NAME || 'booking_class',
+  port: Number(process.env.DB_PORT || 3306)
 });
 
-connection.connect((err) => {
+db.connect((err) => {
   if (err) {
-    console.error('❌ Error connecting to MySQL:', err.message);
-    return;
+    console.error('❌ Database connection error:', err.message);
+    process.exit(1);
   }
-  console.log('✅ Connected to MySQL database');
+  console.log(`✅ Database connected (port ${db.config.port})`);
 });
 
 module.exports = db;

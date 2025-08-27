@@ -105,6 +105,17 @@ exports.remove = (req, res) => {
   });
 };
 
+exports.download = (req, res) => {
+  const filename = req.params.filename;
+  const filePath = path.join(__dirname, '../uploads/iso9001/', filename);
+
+  if (fs.existsSync(filePath)) {
+    res.download(filePath, filename);
+  } else {
+    res.status(404).json({ message: 'File tidak ditemukan.' });
+  }
+};
+
 exports.updateStatus = (req, res) => {
   const id = req.params.id;
   const { status, alasan } = req.body;
@@ -114,3 +125,4 @@ exports.updateStatus = (req, res) => {
     res.status(200).json({ message: 'Status berhasil diperbarui.' });
   });
 };
+
